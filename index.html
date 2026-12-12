@@ -139,6 +139,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .menu .menu-black{color:var(--argila-escura);font-weight:500}
 .linha-pix{display:flex;justify-content:space-between;font-size:var(--t-s);color:var(--argila-escura);margin-top:4px}
 .aviso a{color:inherit}
+.faixa-1212{background:var(--grafite);color:#F5EFE9;text-align:center;padding:28px 16px}.faixa-1212 h2{color:#F5EFE9;margin:0 0 6px}.faixa-1212 p{margin:0 0 14px;color:#D9C8BC;font-size:var(--t-s)}.faixa-1212 a.botao-1212{display:inline-block;background:#E7B39A;color:var(--grafite);padding:10px 20px;text-decoration:none}
 .amostras{display:flex;gap:5px;margin-top:8px}
 .amostra{width:14px;height:14px;border-radius:50%;border:1px solid rgba(43,37,35,.18);overflow:hidden;display:flex}
 .amostra i{flex:1}
@@ -367,6 +368,7 @@ async function carregar(){
   produtos = produtos.filter(p => qtdProd(p) > 0);
   produtos.sort((a, b) => qtdProd(b) - qtdProd(a));
   aplicarBlack();
+  aplicar1212();
   limparSacola();
 }
 
@@ -423,11 +425,32 @@ function card(p){
     '<div class="amostras" aria-label="' + cores.length + ' cores">' + cores.map(c => amostraHtml(c.hex)).join('') + '</div></a>';
 }
 
+/* ---------- Especial 12.12: só aviso, sem mexer no preço (peças consultadas com a equipe) ---------- */
+const E1212 = { inicio: new Date('2026-12-12T00:00:00-03:00').getTime(), fim: new Date('2026-12-12T23:59:59-03:00').getTime() };
+const previa1212 = new URLSearchParams(location.search).has('previa-1212');
+function ativa1212(){ const t = Date.now(); return previa1212 || (t >= E1212.inicio && t <= E1212.fim); }
+const LINK_1212 = 'https://wa.me/' + '5585985183898' + '?text=' + encodeURIComponent('Oi! Vi o Especial 12.12. Quais peças estão com 15% OFF hoje?');
+function aplicar1212(){
+  if (!ativa1212()) {
+    const agora = Date.now();
+    if (!previa1212 && E1212.inicio > agora && E1212.inicio - agora < 864e5) setTimeout(() => location.reload(), E1212.inicio - agora + 2000);
+    return;
+  }
+  const aviso = document.querySelector('.aviso');
+  if (aviso) aviso.innerHTML = '<a href="' + LINK_1212 + '" target="_blank" rel="noopener">Especial 12.12: até 15% OFF em peças selecionadas, só hoje. Consulte a equipe no WhatsApp</a>';
+  if (!previa1212) setTimeout(() => location.reload(), E1212.fim + 1000 - Date.now() + 2000);
+}
+function faixa1212(){
+  if (!ativa1212()) return '';
+  return '<section class="faixa-1212"><div class="wrap"><h2>Especial 12.12</h2>' +
+    '<p>Até 15% OFF em peças selecionadas, somente hoje, 12 de dezembro. Unidades limitadas.<br>Os preços do site não mudam: consulte com a nossa equipe quais peças entram no desconto.</p>' +
+    '<a class="botao-1212" href="' + LINK_1212 + '" target="_blank" rel="noopener">Consultar peças no WhatsApp</a></div></section>';
+}
 function telaHome(){
   const point = produtos.find(p => p.colecao === 'Point') || produtos[0];
   const lumina = produtos.find(p => p.colecao === 'Lumina') || produtos[1] || produtos[0];
   const fa = fotosDe(point)[0], fb = fotosDe(lumina)[0];
-  return '<section class="hero"><div class="wrap">' +
+  return faixa1212() + '<section class="hero"><div class="wrap">' +
       '<div><h1>Roupa de treino que deixa você respirar.</h1>' +
       '<p>Peças originais OXSY em malhas leves, escolhidas a dedo em Eusébio e enviadas para todo o Brasil.</p>' +
       '<a class="cta" href="#/pecas">Ver as peças</a></div>' +
