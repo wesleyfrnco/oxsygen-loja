@@ -382,6 +382,7 @@ const BLACK = {
 const previaBlack = new URLSearchParams(location.search).has('previa-black');
 function blackAtiva(){ const t = Date.now(); return previaBlack || (t >= BLACK.inicio && t <= BLACK.fim); }
 const r2 = n => Math.round(n * 100) / 100;
+const PROMO = { selo: 'Black -15%', etiqueta: 'Black selection · até 28/11', nome: 'Black' };
 function aplicarBlack(){
   const ativa = blackAtiva();
   for (const p of produtos) {
@@ -418,7 +419,7 @@ function card(p){
   const cores = p.cores.filter(c => qtdCor(c) > 0);
   const poucas = qtdProd(p) === 1;
   return '<a class="card" href="#/p/' + p.slug + '">' +
-    '<div class="foto">' + (poucas ? '<span class="selo">Última peça</span>' : '') + (p.black ? '<span class="selo selo-black">Black -15%</span>' : '') +
+    '<div class="foto">' + (poucas ? '<span class="selo">Última peça</span>' : '') + (p.black ? '<span class="selo selo-black">' + PROMO.selo + '</span>' : '') +
       (f[0] ? '<img loading="lazy" src="' + tam(f[0], 600) + '" alt="' + esc(p.nome) + '">' : '') +
       (f[1] ? '<img loading="lazy" src="' + tam(f[1], 600) + '" alt="" aria-hidden="true">' : '') + '</div>' +
     '<h3>' + esc(p.nome) + '</h3>' + precoCard(p) +
@@ -436,15 +437,21 @@ function aplicar1212(){
     if (!previa1212 && E1212.inicio > agora && E1212.inicio - agora < 864e5) setTimeout(() => location.reload(), E1212.inicio - agora + 2000);
     return;
   }
+  PROMO.selo = '12.12 -15%'; PROMO.etiqueta = 'Especial 12.12 · só hoje'; PROMO.nome = 'Especial 12.12';
+  for (const p of produtos) {
+    if (p.black) continue;
+    p.black = true; p.precoCheio = p.preco;
+    p.preco = r2(p.precoCheio * 0.85); p.precoPix = p.preco;
+  }
   const aviso = document.querySelector('.aviso');
-  if (aviso) aviso.innerHTML = '<a href="' + LINK_1212 + '" target="_blank" rel="noopener">Especial 12.12: até 15% OFF em peças selecionadas, só hoje. Consulte a equipe no WhatsApp</a>';
+  if (aviso) aviso.innerHTML = '<a href="#/pecas">Especial 12.12: 15% OFF em todo o site, só hoje</a>';
   if (!previa1212) setTimeout(() => location.reload(), E1212.fim + 1000 - Date.now() + 2000);
 }
 function faixa1212(){
   if (!ativa1212()) return '';
   return '<section class="faixa-1212"><div class="wrap"><h2>Especial 12.12</h2>' +
-    '<p>Até 15% OFF em peças selecionadas, somente hoje, 12 de dezembro. Unidades limitadas.<br>Os preços do site não mudam: consulte com a nossa equipe quais peças entram no desconto.</p>' +
-    '<a class="botao-1212" href="' + LINK_1212 + '" target="_blank" rel="noopener">Consultar peças no WhatsApp</a></div></section>';
+    '<p>15% OFF em todas as peças do site, somente hoje, 12 de dezembro. Os preços já estão com desconto.</p>' +
+    '<a class="botao-1212" href="#/pecas">Ver as peças</a></div></section>';
 }
 function telaHome(){
   const point = produtos.find(p => p.colecao === 'Point') || produtos[0];
@@ -467,6 +474,7 @@ function telaHome(){
 }
 
 function telaBlackHome(){
+  if (!blackAtiva()) return '';
   const lista = produtos.filter(p => p.black);
   if (!lista.length) return '';
   return '<section class="secao faixa-black" aria-labelledby="t-black"><div class="wrap">' +
@@ -532,9 +540,9 @@ function pintarProduto(p){
     (p.colecao ? '<a class="colecao-link" href="#/colecao/' + p.colecao.toLowerCase() + '">Coleção ' + p.colecao + '</a>' : '') +
     '<h1>' + esc(p.nome) + '</h1><span class="ref">Ref. ' + p.ref + '</span>' +
     (p.black
-      ? '<span class="etiqueta-black">Black selection · até 28/11</span>' +
+      ? '<span class="etiqueta-black">' + PROMO.etiqueta + '</span>' +
         '<div class="valor valor-black"><s>' + brl(p.precoCheio) + '</s><span>' + brl(p.preco) + '</span></div>' +
-        '<p class="valor-pix"><b>' + brl(p.precoPix) + '</b> no Pix (20% OFF)</p>'
+        (p.precoPix < p.preco ? '<p class="valor-pix"><b>' + brl(p.precoPix) + '</b> no Pix (20% OFF)</p>' : '')
       : '<div class="valor">' + brl(p.preco) + '</div>') +
     (p.tagline ? '<p class="tagline">' + esc(p.tagline) + '</p>' : '') +
     '<div class="rotulo">Cor <span>' + esc(cor.nome) + '</span></div>' +
@@ -636,7 +644,7 @@ function finalizar(){
   const nome = ($('#sNome') || {}).value || '', cep = ($('#sCep') || {}).value || '';
   let total = 0;
   const linhas = sacola.map(i => { const p = produtos.find(x => x.ref === i.ref); const c = p.cores.find(x => x.cod === i.cor); total += p.preco * i.qtd;
-    return '• ' + i.qtd + 'x ' + p.nome + ' (' + c.nome + ', tam ' + i.tam + ') ref. ' + p.ref + ' - ' + brl(p.preco * i.qtd) + (p.black ? ' (Black)' : ''); });
+    return '• ' + i.qtd + 'x ' + p.nome + ' (' + c.nome + ', tam ' + i.tam + ') ref. ' + p.ref + ' - ' + brl(p.preco * i.qtd) + (p.black ? ' (' + PROMO.nome + ' -15%)' : ''); });
   const pix = r2(totalPix());
   const codigo = novoCodigo(), eventId = 'ic-' + codigo + '-' + Date.now();
   const txt = 'Olá! Quero fazer este pedido no site da Oxsygen:\n\n' + linhas.join('\n') + '\n\nSubtotal: ' + brl(total) + (pix < total - 0.004 ? '\nNo Pix (Black selection): ' + brl(pix) : '') +
