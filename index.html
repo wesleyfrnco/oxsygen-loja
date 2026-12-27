@@ -311,7 +311,7 @@ const COLECOES = {
   Pace:   'Corrida e treinos de alto impacto',
   Seamless: 'Malha sem costura que abraça o movimento'
 };
-const TIPOS = {'tops':'Tops','regatas-e-camisetas':'Regatas e camisetas','shorts-e-saias':'Shorts e saias','leggings-e-calcas':'Leggings e calças','macacoes-e-vestidos':'Macacões e vestidos','acessorios':'Acessórios'};
+const TIPOS = {'tops':'Tops','regatas-e-camisetas':'Regatas e camisetas','shorts-e-saias':'Shorts e saias','leggings-e-calcas':'Leggings e calças','macacoes-e-vestidos':'Macacões e vestidos','casacos-e-coletes':'Casacos e coletes','acessorios':'Acessórios'};
 const slugTipo = t => Object.keys(TIPOS).find(k => TIPOS[k] === t) || '';
 
 let produtos = [];
@@ -365,7 +365,7 @@ async function carregar(){
       }
     }
   } catch(e) { /* sem conexão com o estoque: usa o retrato do catálogo */ }
-  produtos = produtos.filter(p => qtdProd(p) > 0);
+  produtos = produtos.filter(p => qtdProd(p) > 0 && p.preco > 0);
   produtos.sort((a, b) => qtdProd(b) - qtdProd(a));
   aplicarBlack();
   aplicar1212();
@@ -550,7 +550,7 @@ function pintarProduto(p){
     '<div class="rotulo">Tamanho</div>' +
     '<div class="tams">' + cor.tams.map(x => '<button class="tam-btn" data-tam="' + x.t + '" aria-pressed="' + (x.t === selecao.tam) + '"' + (x.q ? '' : ' disabled aria-label="' + x.t + ', esgotado"') + '>' + x.t + '</button>').join('') + '</div>' +
     '<div class="estoque-msg">' + msg + '</div>' +
-    '<button class="medidas-link" data-acao="medidas">Ver tabela de medidas</button>' +
+    (p.medidas === false ? '' : '<button class="medidas-link" data-acao="medidas">Ver tabela de medidas</button>') +
     '<button class="cta add" data-acao="adicionar"' + (t && t.q ? '' : ' disabled') + '>' + (t ? 'Adicionar à sacola' : 'Escolha o tamanho') + '</button>' +
     '<div class="detalhes">' +
       (p.desc ? '<details open><summary>Sobre a peça</summary><div class="corpo"><p>' + esc(p.desc) + '</p>' + (p.resumo ? '<p>' + esc(p.resumo.charAt(0).toUpperCase() + p.resumo.slice(1)) + '</p>' : '') + '</div></details>' : '') +

@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-10-16",
+ "atualizado": "2026-12-27",
  "produtos": [
   {
    "ref": "F1002",
@@ -3187,6 +3187,118 @@
      "https://adaptive-images.uooucdn.com.br/ik-seo/tr:w-1100,h-1594,c-at_max,f-jpg,q-90/a22618-ogxyuhoymd0/pv/22/d4/8b/08cc10cc881faeb796e89f6771/meia-de-microfibra-pace-longa-oxsy-large-2.jpg"
     ]
    }
+  },
+  {
+   "ref": "8001",
+   "slug": "casaco-essential-com-ziper",
+   "nome": "Casaco Essential com Zíper",
+   "tagline": "Casaco ajustado de manga longa, com gola alta e zíper frontal.",
+   "preco": 0,
+   "tipo": "Casacos e coletes",
+   "colecao": "",
+   "medidas": false,
+   "cores": [
+    {
+     "cod": "192",
+     "nome": "Coffee",
+     "hex": [
+      "#5A3E3B"
+     ],
+     "fotos": [
+      "fotos/8001-coffee-1.jpg"
+     ],
+     "tams": [
+      {
+       "t": "G",
+       "q": 0
+      }
+     ]
+    },
+    {
+     "cod": "003",
+     "nome": "Preto",
+     "hex": [
+      "#1F1D1C"
+     ],
+     "fotos": [
+      "fotos/8001-preto-1.jpg"
+     ],
+     "tams": [
+      {
+       "t": "G",
+       "q": 0
+      }
+     ]
+    },
+    {
+     "cod": "001",
+     "nome": "Branco",
+     "hex": [
+      "#F4F2EE"
+     ],
+     "fotos": [
+      "fotos/8001-branco-1.jpg"
+     ],
+     "tams": [
+      {
+       "t": "G",
+       "q": 0
+      }
+     ]
+    }
+   ],
+   "desc": "Casaco de manga longa com modelagem ajustada, gola alta e zíper na frente para regular a abertura. Os recortes curvos marcam a cintura e o punho tem abertura para o polegar.",
+   "resumo": "manga longa, gola alta, zíper frontal e punho com abertura para o polegar.",
+   "comp": [],
+   "cuid": ""
+  },
+  {
+   "ref": "041",
+   "slug": "colete-essential-com-ziper",
+   "nome": "Colete Essential com Zíper",
+   "tagline": "Colete ajustado sem mangas, com gola alta e zíper frontal.",
+   "preco": 0,
+   "tipo": "Casacos e coletes",
+   "colecao": "",
+   "medidas": false,
+   "cores": [
+    {
+     "cod": "003",
+     "nome": "Preto",
+     "hex": [
+      "#1F1D1C"
+     ],
+     "fotos": [
+      "fotos/041-preto-1.jpg"
+     ],
+     "tams": [
+      {
+       "t": "G",
+       "q": 0
+      }
+     ]
+    },
+    {
+     "cod": "001",
+     "nome": "Branco",
+     "hex": [
+      "#F4F2EE"
+     ],
+     "fotos": [
+      "fotos/041-branco-1.jpg"
+     ],
+     "tams": [
+      {
+       "t": "G",
+       "q": 0
+      }
+     ]
+    }
+   ],
+   "desc": "Colete sem mangas com modelagem ajustada, gola alta e zíper na frente para regular a abertura. Os recortes curvos marcam a cintura, e ele vai bem sozinho ou por cima de um top.",
+   "resumo": "sem mangas, gola alta e zíper frontal.",
+   "comp": [],
+   "cuid": ""
   }
  ]
 }
