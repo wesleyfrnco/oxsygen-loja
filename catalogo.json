@@ -3189,7 +3189,7 @@
    }
   },
   {
-   "ref": "8001",
+   "selecao": true, "ref": "8001",
    "slug": "casaco-essential-com-ziper",
    "nome": "Casaco Essential com Zíper",
    "tagline": "Casaco ajustado de manga longa, com gola alta e zíper frontal.",
@@ -3253,7 +3253,7 @@
    "cuid": ""
   },
   {
-   "ref": "041",
+   "selecao": true, "ref": "041",
    "slug": "colete-essential-com-ziper",
    "nome": "Colete Essential com Zíper",
    "tagline": "Colete ajustado sem mangas, com gola alta e zíper frontal.",

@@ -11,9 +11,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Oxsygen · moda fitness leve e elegante</title>
-<meta name="description" content="Peças originais OXSY para treino e rotina. Loja em Eusébio-CE com envio para todo o Brasil.">
+<meta name="description" content="Moda fitness para treino e rotina: peças originais OXSY e seleção Oxsygen. Loja em Eusébio-CE com envio para todo o Brasil.">
 <meta property="og:title" content="Oxsygen · moda fitness leve e elegante">
-<meta property="og:description" content="Peças originais OXSY para treino e rotina. Envio para todo o Brasil.">
+<meta property="og:description" content="Moda fitness para treino e rotina: peças originais OXSY e seleção Oxsygen. Envio para todo o Brasil.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F5EFE9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Ccircle cx='14' cy='14' r='11' fill='none' stroke='%23A9663F' stroke-width='2'/%3E%3Ccircle cx='26' cy='14' r='11' fill='none' stroke='%232B2523' stroke-width='2' opacity='.6'/%3E%3C/svg%3E">
@@ -273,7 +273,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div>
       <a class="marca" href="#/"><svg viewBox="0 0 40 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="#A9663F" stroke-width="1.3"/><circle cx="26" cy="14" r="11" fill="none" stroke="#2B2523" stroke-width="1.3" opacity=".55"/></svg><span>oxsygen</span></a>
-      <p style="margin-top:14px">Moda fitness leve e elegante. Peças originais OXSY.</p>
+      <p style="margin-top:14px">Moda fitness leve e elegante, com peças originais OXSY e seleção Oxsygen.</p>
       <p>Eusébio, Ceará. Enviamos para todo o Brasil.</p>
     </div>
     <div>
@@ -459,7 +459,7 @@ function telaHome(){
   const fa = fotosDe(point)[0], fb = fotosDe(lumina)[0];
   return faixa1212() + '<section class="hero"><div class="wrap">' +
       '<div><h1>Roupa de treino que deixa você respirar.</h1>' +
-      '<p>Peças originais OXSY em malhas leves, escolhidas a dedo em Eusébio e enviadas para todo o Brasil.</p>' +
+      '<p>Peças originais OXSY e uma seleção Oxsygen, escolhidas a dedo em Eusébio e enviadas para todo o Brasil.</p>' +
       '<a class="cta" href="#/pecas">Ver as peças</a></div>' +
       '<div class="circulos" aria-hidden="true">' +
         '<div class="circulo a">' + (fa ? '<img src="' + tam(fa, 700) + '" alt="">' : '') + '</div>' +
@@ -538,6 +538,7 @@ function pintarProduto(p){
   const msg = t ? (t.q === 1 ? 'Última peça neste tamanho' : '') : '';
   $('#info').innerHTML =
     (p.colecao ? '<a class="colecao-link" href="#/colecao/' + p.colecao.toLowerCase() + '">Coleção ' + p.colecao + '</a>' : '') +
+    (p.selecao ? '<span class="ref">Seleção Oxsygen</span>' : '') +
     '<h1>' + esc(p.nome) + '</h1><span class="ref">Ref. ' + p.ref + '</span>' +
     (p.black
       ? '<span class="etiqueta-black">' + PROMO.etiqueta + '</span>' +
@@ -683,7 +684,7 @@ document.addEventListener('click', e => {
   else if (x.dataset.acao === 'fecharSacola') fecharSacola();
   else if (x.dataset.acao === 'medidas') {
     const m = document.createElement('div'); m.className = 'modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'Tabela de medidas');
-    m.innerHTML = '<div class="caixa"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-weight:400;font-size:var(--t-l)">Tabela de medidas</b><button class="ico" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><img src="' + MEDIDAS + '" alt="Tabela de medidas OXSY"></div>';
+    m.innerHTML = '<div class="caixa"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-weight:400;font-size:var(--t-l)">Tabela de medidas OXSY</b><button class="ico" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><img src="' + MEDIDAS + '" alt="Tabela de medidas OXSY"></div>';
     m.addEventListener('click', ev => { if (ev.target === m || ev.target.closest('button')) m.remove(); });
     document.body.appendChild(m);
   }
