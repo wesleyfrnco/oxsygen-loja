@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27",
+ "atualizado": "2026-12-28",
  "produtos": [
   {
    "ref": "F1002",
@@ -3189,7 +3189,8 @@
    }
   },
   {
-   "selecao": true, "ref": "8001",
+   "selecao": true,
+   "ref": "8001",
    "slug": "casaco-essential-com-ziper",
    "nome": "Casaco Essential com Zíper",
    "tagline": "Casaco ajustado de manga longa, com gola alta e zíper frontal.",
@@ -3253,7 +3254,8 @@
    "cuid": ""
   },
   {
-   "selecao": true, "ref": "041",
+   "selecao": true,
+   "ref": "041",
    "slug": "colete-essential-com-ziper",
    "nome": "Colete Essential com Zíper",
    "tagline": "Colete ajustado sem mangas, com gola alta e zíper frontal.",
@@ -3297,6 +3299,74 @@
    ],
    "desc": "Colete sem mangas com modelagem ajustada, gola alta e zíper na frente para regular a abertura. Os recortes curvos marcam a cintura, e ele vai bem sozinho ou por cima de um top.",
    "resumo": "sem mangas, gola alta e zíper frontal.",
+   "comp": [],
+   "cuid": ""
+  },
+  {
+   "ref": "F1017",
+   "slug": "legging-seamless-sculpt",
+   "nome": "Legging Seamless Sculpt",
+   "tagline": "Legging sem costura, com cós alto canelado e efeito que valoriza o bumbum.",
+   "preco": 190.56,
+   "tipo": "Leggings e calças",
+   "colecao": "Seamless",
+   "cores": [
+    {
+     "cod": "003",
+     "nome": "Preto",
+     "hex": [
+      "#1F1D1C"
+     ],
+     "fotos": [
+      "https://adaptive-images.uooucdn.com.br/ik-seo/tr:w-1100,h-1594,c-at_max,f-jpg,q-90/a22618-ogxyuhoymd0/pv/ff/42/9e/b8a04c15f81d5769acca8f3d02/legging-bumbum-anatomico-large-1.jpg",
+      "https://adaptive-images.uooucdn.com.br/ik-seo/tr:w-1100,h-1594,c-at_max,f-jpg,q-90/a22618-ogxyuhoymd0/pv/72/bc/fe/2f25539805ca47add400887bf3/legging-bumbum-anatomico-large-2.jpg",
+      "https://adaptive-images.uooucdn.com.br/ik-seo/tr:w-1100,h-1594,c-at_max,f-jpg,q-90/a22618-ogxyuhoymd0/pv/ec/dd/dc/556c5f3ee893cf317370fb2aac/legging-bumbum-anatomico-large-3.jpg",
+      "https://adaptive-images.uooucdn.com.br/ik-seo/tr:w-1100,h-1594,c-at_max,f-jpg,q-90/a22618-ogxyuhoymd0/pv/fb/5f/8a/c1080606884835364a4a7e1c1a/legging-bumbum-anatomico-large-4.jpg"
+     ],
+     "tams": [
+      {
+       "t": "P",
+       "q": 1
+      }
+     ]
+    }
+   ],
+   "desc": "Legging Seamless Sculpt OXSY com cós alto canelado, franzido que valoriza o bumbum, baixa compressão e mínimo de costuras para um toque macio.",
+   "resumo": "",
+   "comp": [],
+   "cuid": ""
+  },
+  {
+   "ref": "F1018",
+   "slug": "shorts-seamless-sculpt",
+   "nome": "Shorts Seamless Sculpt",
+   "tagline": "Shorts sem costura, com cós alto canelado e efeito que valoriza o bumbum.",
+   "preco": 151.29,
+   "tipo": "Shorts e saias",
+   "colecao": "Seamless",
+   "cores": [
+    {
+     "cod": "003",
+     "nome": "Preto",
+     "hex": [
+      "#1F1D1C"
+     ],
+     "fotos": [
+      "https://adaptive-images.uooucdn.com.br/ik-seo/tr:w-1100,h-1594,c-at_max,f-jpg,q-90/a22618-ogxyuhoymd0/pv/02/a4/25/0c49ee0369af45555c1318ba69/shorts-bumbum-anatomico-large-1.jpg",
+      "https://adaptive-images.uooucdn.com.br/ik-seo/tr:w-1100,h-1594,c-at_max,f-jpg,q-90/a22618-ogxyuhoymd0/pv/bc/c9/6e/8f82eaa0428e492257272ea26f/shorts-bumbum-anatomico-large-2.jpg",
+      "https://adaptive-images.uooucdn.com.br/ik-seo/tr:w-1100,h-1594,c-at_max,f-jpg,q-90/a22618-ogxyuhoymd0/pv/31/0c/5c/1fada6ad4505c01e8d2f10433e/shorts-bumbum-anatomico-large-3.jpg",
+      "https://adaptive-images.uooucdn.com.br/ik-seo/tr:w-1100,h-1594,c-at_max,f-jpg,q-90/a22618-ogxyuhoymd0/pv/64/ce/ee/287f74aebb1c08178111ff7449/shorts-bumbum-anatomico-large-4.jpg"
+     ],
+     "tams": [
+      {
+       "t": "P",
+       "q": 1
+      }
+     ]
+    }
+   ],
+   "desc": "Shorts Seamless Sculpt OXSY com cós alto canelado, franzido que valoriza o bumbum, baixa compressão e mínimo de costuras para um toque macio.",
+   "resumo": "",
    "comp": [],
    "cuid": ""
   }
